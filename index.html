@@ -65,7 +65,7 @@
     <section id="gameScreen" class="game-screen hidden">
       <div class="game-top"><button class="btn btn-outline back-btn" id="backBase">← SAFEHOUSE</button><div class="game-title"><span class="section-index">NIGHT CITY // CONTRACT</span><h2 id="levelName">THE WELCOME MAT</h2></div><div class="level-chip" id="levelChip">01 / 20</div></div>
       <div class="game-layout">
-        <section class="playfield panel"><div class="canvas-wrap"><canvas id="gameCanvas" width="736" height="480" aria-label="Dungeon map"></canvas><div class="map-overlay" id="mapOverlay"></div></div><div class="game-hint"><span>WASD / ARROWS MOVE</span><span>CLICK ENEMY TO ATTACK</span><span>SPACE WAIT</span><span>E EXTRACT</span></div></section>
+        <section class="playfield panel"><div class="canvas-wrap"><canvas id="gameCanvas" width="736" height="480" aria-label="Dungeon map. Tap a tile to move or attack"></canvas><div class="map-overlay" id="mapOverlay"></div></div><div class="game-hint"><span>WASD / ARROWS MOVE</span><span>TAP TILE TO MOVE / ATTACK</span><span>SPACE WAIT</span><span>E EXTRACT</span></div></section>
         <aside class="game-sidebar">
           <section class="panel hud-panel"><div class="hud-head"><span>ROCKERBOY / GHOST</span><span class="live-tag"><i></i> LINKED</span></div><div class="hud-person"><div class="mini-portrait"><i></i></div><div><b>JOHNNY SILVERHAND</b><span>LEVEL <b id="hudLevel">01</b> // STREET LEGEND</span></div></div><div class="health-line"><span>HP</span><b id="hpText">100 / 100</b></div><div class="health-track"><i id="hpBar"></i></div><div class="hud-resources"><span>€ <b id="hudEddies">0</b></span><span>REP <b id="hudRep">0</b></span><span>TURN <b id="turnCount">0</b></span></div></section>
           <section class="panel weapon-panel"><div class="side-head"><span>ACTIVE WEAPON</span><span id="weaponTier">MK.I</span></div><div class="active-weapon"><div class="weapon-glyph" id="weaponGlyph">✦</div><div><b id="activeWeapon">BURYA PISTOL</b><span id="weaponStats">DMG 14 · RANGE 5</span></div><div class="weapon-switch"><button id="weaponPrev" aria-label="Previous weapon">‹</button><button id="weaponNext" aria-label="Next weapon">›</button></div></div><div class="weapon-slots" id="weaponSlots"></div></section>
@@ -74,7 +74,7 @@
           <section class="panel log-panel"><div class="side-head"><span>NEURAL FEED</span><span>LIVE</span></div><div id="combatLog" class="combat-log"></div></section>
         </aside>
       </div>
-      <div class="mobile-controls"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button><button data-action="wait">WAIT</button></div>
+      <div class="mobile-controls" aria-label="Dungeon controls"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button><button data-action="wait" aria-label="Wait one turn">WAIT</button></div>
       <div id="gameToast" class="game-toast" aria-live="polite"></div>
     </section>
   </main>

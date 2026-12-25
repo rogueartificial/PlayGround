@@ -76,7 +76,31 @@ function extract(){if(S.level>=S.unlocked){S.completed=[...new Set([...S.complet
 function die(){S.hp=Math.max(1,Math.floor(S.maxHp*.55));S.eddies=Math.max(0,S.eddies- Math.floor(S.eddies*.12));S.screen='base';$('#gameScreen').classList.add('hidden');$('#baseScreen').classList.remove('hidden');renderBase();showModal('FLATLINED',`<p>Your link went dark in ${missions[S.level][1]}. The checkpoint still holds, but the city took its cut.</p><p>Recovered at the safehouse with ${S.hp} HP.</p>`,[{label:'WAKE UP',run:()=>{}}])}
 function returnToBase(completed){S.screen='base';$('#gameScreen').classList.add('hidden');$('#baseScreen').classList.remove('hidden');renderBase();if(completed)save()}
 function buyWeapon(i){const w=weapons[i],price=Math.round(w.price*(1-S.upgrades.arsenal*.08));if(!w||S.owned.includes(i)||S.eddies<price)return;S.eddies-=price;S.owned.push(i);S.weapon=i;renderBase();toast(`${w.name} added to your stash.`)}
-$('#gameCanvas').addEventListener('click',ev=>{if(S.screen!=='game')return;const r=ev.currentTarget.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left)*W/r.width),y=Math.floor((ev.clientY-r.top)*H/r.height);if(x===exit.x&&y===exit.y){extract();return}const e=enemies.find(a=>a.alive&&a.x===x&&a.y===y);if(e)attack(e)});
+let canvasTouchStart=null,canvasTapTimer=null;
+function handleCanvasTap(clientX,clientY){
+ if(S.screen!=='game'||$('#modalRoot').innerHTML)return;
+ const c=$('#gameCanvas'),r=c.getBoundingClientRect(),x=Math.floor((clientX-r.left)*W/r.width),y=Math.floor((clientY-r.top)*H/r.height);
+ if(x<0||y<0||x>=W||y>=H)return;
+ const foe=enemies.find(a=>a.alive&&a.x===x&&a.y===y);if(foe){attack(foe);return}
+ if(x===exit.x&&y===exit.y){extract();return}
+ const dx=x-px,dy=y-py;
+ if(dx===0&&dy===0){actionDone();return}
+ if(Math.abs(dx)+Math.abs(dy)===1){move(Math.sign(dx),Math.sign(dy));return}
+ let tx=px,ty=py,steps=0;
+ const sx=Math.sign(dx),sy=Math.sign(dy);
+ while(tx!==x||ty!==y){steps++;if(steps>W+H)return;
+  if(sx&&tx!==x&&(!sy||Math.abs(x-tx)>=Math.abs(y-ty)))tx+=sx;
+  else if(sy&&ty!==y)ty+=sy;
+  else if(sx&&tx!==x)tx+=sx;
+  const foeStep=enemies.find(e=>e.alive&&e.x===tx&&e.y===ty);if(foeStep){attack(foeStep);return}
+  if(isWall(tx,ty)){toast('Tile blocked.');return}
+  move(tx-px,ty-py);
+  if(S.screen!=='game')return;
+ }
+}
+$('#gameCanvas').addEventListener('pointerdown',ev=>{canvasTouchStart={x:ev.clientX,y:ev.clientY,time:performance.now()};ev.preventDefault()});
+$('#gameCanvas').addEventListener('pointerup',ev=>{if(!canvasTouchStart)return;const dx=ev.clientX-canvasTouchStart.x,dy=ev.clientY-canvasTouchStart.y;if(Math.hypot(dx,dy)<18)handleCanvasTap(ev.clientX,ev.clientY);else{if(Math.abs(dx)>Math.abs(dy))move(Math.sign(dx),0);else move(0,Math.sign(dy))}canvasTouchStart=null});
+$('#gameCanvas').addEventListener('contextmenu',ev=>ev.preventDefault());
 window.addEventListener('keydown',ev=>{if(S.screen!=='game'||$('#modalRoot').innerHTML)return;let key=ev.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};if(dirs[key]){ev.preventDefault();move(...dirs[key]);return}if(key===' '){ev.preventDefault();actionDone()}if(key==='e'){if(Math.abs(px-exit.x)+Math.abs(py-exit.y)<=1)extract();else toast('Get to the cyan extraction gate first.')}if(key==='r')useItem('med');if(key>='1'&&key<='6'){const it=items[+key-1];if(it)useItem(it.id)}if(key==='tab'){ev.preventDefault();let at=S.owned.indexOf(S.weapon);selectWeapon(S.owned[(at+1)%S.owned.length])}});
 $$('.mobile-controls [data-dir]').forEach(b=>b.addEventListener('click',()=>{const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};move(...dirs[b.dataset.dir])}));$('.mobile-controls [data-action="wait"]').onclick=()=>actionDone();
 function init(){renderBase();$('#saveNote').textContent=localStorage.getItem('neonAshesSave')?'LOCAL SAVE FOUND // SAFEHOUSE ONLY':'LOCAL SAVE // SAFEHOUSE ONLY';}
