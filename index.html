@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <title>NEON ASHES — A Night City roguelike</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Neon Ashes home"><span class="brand-mark">N</span><span>NEON<span class="brand-hot">ASHES</span></span></a>
+    <div class="top-status"><span class="status-dot"></span> NIGHT CITY // 2077</div>
+    <button class="icon-button" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">♫ <span id="soundLabel">SOUND ON</span></button>
+  </header>
+  <main id="app">
+    <section id="baseScreen" class="base-screen">
+      <div class="base-hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AFTER THE BLACKWALL // SAFEHOUSE 09</div>
+          <h1>THE CITY<br>DOESN’T <em>SLEEP.</em></h1>
+          <p>One ghost in a borrowed body. Twenty jobs between you and the truth.</p>
+          <div class="hero-buttons">
+            <button id="continueBtn" class="btn btn-primary"><span>▶</span> <b>JACK BACK IN</b></button>
+            <button id="saveBtn" class="btn btn-outline">▣ <b>SAVE GAME</b></button>
+          </div>
+          <div class="save-note" id="saveNote">LOCAL SAVE // SAFEHOUSE ONLY</div>
+        </div>
+        <div class="hero-art" aria-label="A rockerboy silhouette in a neon-lit city">
+          <div class="city-glow"></div><div class="sun-disc"></div>
+          <div class="silhouette"><i class="hair"></i><i class="head"></i><i class="shades"></i><i class="jacket"></i><i class="arm"></i><i class="arm-chrome"></i></div>
+          <div class="hero-quote">“WAKE THE FUCK UP, SAMURAI.”<span>— THE GHOST IN YOUR WIRES</span></div>
+          <div class="art-label">NC / 2077 <span>● LIVE FEED</span></div>
+        </div>
+      </div>
+      <div class="base-grid">
+        <section class="panel mission-panel">
+          <div class="panel-heading"><div><span class="section-index">01 / THE RUN</span><h2>JOB BOARD</h2></div><span class="mission-count" id="missionCount">01 / 20</span></div>
+          <p class="panel-sub" id="missionIntro">Pick up where the city left you.</p>
+          <div id="missionList" class="mission-list"></div>
+          <div class="fast-travel-label">FAST TRAVEL <span>UNLOCKED SAFEHOUSES</span></div>
+          <div id="travelList" class="travel-list"></div>
+        </section>
+        <section class="panel base-panel">
+          <div class="panel-heading"><div><span class="section-index">02 / THE DEN</span><h2>AFTERLIFE HIDEOUT</h2></div><span class="base-live"><i></i> SECURE</span></div>
+          <div class="base-scene"><div class="base-window"><span>NC-01</span></div><div class="base-console">N<span>///</span></div><div class="base-chair"></div><div class="base-floor"></div><div class="base-scene-caption">YOUR ONE QUIET CORNER OF A LOUD CITY</div></div>
+          <div class="resource-row"><div><span>EURODOLLARS</span><b id="eddies">€ 0000</b></div><div><span>REP</span><b id="rep">0 <small>STREET CRED</small></b></div><div><span>VITALS</span><b id="baseVitals">100 / 100</b></div></div>
+          <div class="upgrade-head"><span>SAFEHOUSE UPGRADES</span><span>UPGRADE WITH EDDIES</span></div>
+          <div id="upgradeList" class="upgrade-list"></div>
+          <div class="upgrade-head"><span>BLACK MARKET ARMORY</span><span>BUY WHAT YOU CAN CARRY</span></div>
+          <div id="armoryList" class="armory-list"></div>
+          <div class="stash-line"><span>WEAPON STASH</span><b id="weaponStash">01 / 12</b><span>CONSUMABLES</span><b id="itemStash">02</b></div>
+        </section>
+        <section class="panel dossier-panel">
+          <div class="panel-heading"><div><span class="section-index">03 / THE GHOST</span><h2>PERSONNEL FILE</h2></div><span class="file-tag">CLASSIFIED</span></div>
+          <div class="portrait-row"><div class="portrait"><i class="p-hair"></i><i class="p-face"></i><i class="p-shades"></i><i class="p-jacket"></i><span>J.</span></div><div><div class="char-name">JOHNNY<br>SILVERHAND</div><div class="char-role">ROCKERBOY // DIGITAL GHOST</div></div></div>
+          <p class="bio">Dead man. Bad attitude. Now sharing your neural link. Johnny’s old chrome and mean streak are the only things between you and the corps.</p>
+          <div class="stat-list"><div><span>BODY</span><div class="stat-bar"><i style="width:65%"></i></div><b>06</b></div><div><span>REFLEX</span><div class="stat-bar"><i style="width:85%"></i></div><b>08</b></div><div><span>COOL</span><div class="stat-bar"><i style="width:75%"></i></div><b>07</b></div></div>
+          <div class="inventory-title">ON YOUR PERSON <span>R · 1–4 TO USE</span></div><div id="baseInventory" class="base-inventory"></div>
+        </section>
+      </div>
+      <footer class="base-footer"><span>NEON ASHES <i>v1.0</i> // A SMALL NIGHT CITY NIGHTMARE</span><span>WASD / ARROWS TO MOVE · SPACE TO WAIT · CLICK TO SHOOT</span></footer>
+    </section>
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="game-top"><button class="btn btn-outline back-btn" id="backBase">← SAFEHOUSE</button><div class="game-title"><span class="section-index">NIGHT CITY // CONTRACT</span><h2 id="levelName">THE WELCOME MAT</h2></div><div class="level-chip" id="levelChip">01 / 20</div></div>
+      <div class="game-layout">
+        <section class="playfield panel"><div class="canvas-wrap"><canvas id="gameCanvas" width="736" height="480" aria-label="Dungeon map"></canvas><div class="map-overlay" id="mapOverlay"></div></div><div class="game-hint"><span>WASD / ARROWS MOVE</span><span>CLICK ENEMY TO ATTACK</span><span>SPACE WAIT</span><span>E EXTRACT</span></div></section>
+        <aside class="game-sidebar">
+          <section class="panel hud-panel"><div class="hud-head"><span>ROCKERBOY / GHOST</span><span class="live-tag"><i></i> LINKED</span></div><div class="hud-person"><div class="mini-portrait"><i></i></div><div><b>JOHNNY SILVERHAND</b><span>LEVEL <b id="hudLevel">01</b> // STREET LEGEND</span></div></div><div class="health-line"><span>HP</span><b id="hpText">100 / 100</b></div><div class="health-track"><i id="hpBar"></i></div><div class="hud-resources"><span>€ <b id="hudEddies">0</b></span><span>REP <b id="hudRep">0</b></span><span>TURN <b id="turnCount">0</b></span></div></section>
+          <section class="panel weapon-panel"><div class="side-head"><span>ACTIVE WEAPON</span><span id="weaponTier">MK.I</span></div><div class="active-weapon"><div class="weapon-glyph" id="weaponGlyph">✦</div><div><b id="activeWeapon">BURYA PISTOL</b><span id="weaponStats">DMG 14 · RANGE 5</span></div><div class="weapon-switch"><button id="weaponPrev" aria-label="Previous weapon">‹</button><button id="weaponNext" aria-label="Next weapon">›</button></div></div><div class="weapon-slots" id="weaponSlots"></div></section>
+          <section class="panel item-panel"><div class="side-head"><span>QUICK ACCESS</span><span>1 — 4</span></div><div id="quickItems" class="quick-items"></div></section>
+          <section class="panel objective-panel"><div class="side-head"><span>CONTRACT</span><span class="contract-dot">● LIVE</span></div><b id="objectiveTitle">FIND THE EXIT</b><p id="objectiveText">Get to the extraction point. Stay alive, Samurai.</p><div class="objective-progress"><span id="enemyProgress">THREATS ON SIGHT</span><b id="enemyCount">0</b></div><div class="extract-mini">◇ <span>EXTRACTION</span><b>Find the cyan gate</b></div></section>
+          <section class="panel log-panel"><div class="side-head"><span>NEURAL FEED</span><span>LIVE</span></div><div id="combatLog" class="combat-log"></div></section>
+        </aside>
+      </div>
+      <div class="mobile-controls"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button><button data-action="wait">WAIT</button></div>
+      <div id="gameToast" class="game-toast" aria-live="polite"></div>
+    </section>
+  </main>
+  <div id="modalRoot"></div>
+  <script src="game.js"></script>
+</body>
+</html>
